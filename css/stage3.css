@@ -1,0 +1,102 @@
+/* =========================================================
+ * 3단계 — 서버 모드 안내, 글쓰기, 토론 게시판, 논문 검색, AI 결과 표시
+ * ========================================================= */
+.demo-note.server { background: var(--violet-soft); color: var(--violet-deep); }
+.small { font-size: .85rem; }
+.att.late { background: #fff3d6; color: #9a6a00; }
+.att.excused { background: var(--violet-soft); color: var(--violet-deep); }
+
+/* 글쓰기 과제 */
+.writer { margin: 14px 0 10px; }
+.writer-label { display: block; font-weight: 700; margin-bottom: 6px; }
+.writer-text { width: 100%; min-height: 220px; padding: 14px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  font: inherit; line-height: 1.7; resize: vertical; background: #fff; }
+.writer-text:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px var(--violet-soft); }
+.writer-count { text-align: right; color: var(--muted); font-size: .88rem; margin-top: 4px; }
+.writer-count span { font-weight: 700; color: var(--text); }
+.writer-count em { color: var(--pink-deep); font-style: normal; }
+.my-text summary { cursor: pointer; color: var(--violet-deep); font-weight: 600; margin-top: 6px; }
+.pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 8px;
+  max-height: 260px; overflow: auto; line-height: 1.7; }
+
+/* AI 결과 상자 */
+.ai-box { background: linear-gradient(180deg, #fff, var(--violet-soft)); border: 1px solid #e3d8f6; border-radius: var(--radius-sm);
+  padding: 16px 18px; margin: 14px 0; }
+.ai-box.pending { background: #fff; border-style: dashed; }
+.ai-k { font-weight: 800; color: var(--violet-deep); margin: 0 0 8px; }
+.ai-box h5 { margin: 12px 0 4px; font-size: .95rem; }
+.ai-box ul, .ai-box ol { padding-left: 20px; margin: 4px 0; }
+.ai-box li { margin: 4px 0; line-height: 1.6; }
+.ai-summary { line-height: 1.7; margin: 8px 0; }
+.ai-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.ai-tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--pink-soft); color: var(--pink-deep); }
+.ai-tag.ok { background: #e2f6ea; color: #1f7a45; }
+.ai-tag.draft { background: #fff3d6; color: #9a6a00; }
+.ai-tag.mock { background: #eee; color: #555; }
+.ai-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0; background: #fff; border-radius: 10px; overflow: hidden; }
+.ai-table th, .ai-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.ai-table th { background: var(--pink-soft); }
+.ai-scope { margin-top: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: .86rem; }
+.scope-k { font-weight: 800; margin: 0 0 6px; }
+.ai-scope dl { display: grid; grid-template-columns: 1fr; gap: 3px; margin: 0; }
+.ai-scope dl div { display: flex; gap: 8px; }
+.ai-scope dt { min-width: 84px; color: var(--muted); }
+.ai-scope dd { margin: 0; word-break: break-word; }
+.scope-items summary { cursor: pointer; color: var(--violet-deep); margin-top: 6px; }
+.scope-model { color: var(--muted); margin: 8px 0 0; }
+
+/* 토론 게시판 */
+.board { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; }
+.board-side { order: 2; }
+.board-main { order: 1; min-width: 0; }
+.card-lite { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; }
+.post-form h4 { margin: 0 0 8px; }
+.post-form input, .post-form textarea, .post-form select, .reply-form textarea, .paper-search input {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; background: #fff; margin-bottom: 8px; }
+.post-form select { width: auto; margin: 0; }
+.row-end { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+.chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; cursor: pointer; }
+.chip.active { background: var(--grad); color: #fff; border-color: transparent; }
+.post-list, .replies, .paper-list { list-style: none; padding: 0; margin: 0; }
+.post { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 12px; }
+.post-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.post-head h5 { margin: 0; font-size: 1.02rem; }
+.topic-tag { font-size: .76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--violet-soft); color: var(--violet-deep); }
+.topic-tag.none { background: #f3f3f3; color: #888; }
+.post-body { white-space: pre-wrap; line-height: 1.7; margin: 8px 0 4px; word-break: break-word; }
+.post-meta { color: var(--muted); font-size: .8rem; margin: 2px 0; }
+.replies { border-left: 3px solid var(--pink-soft); margin: 10px 0 6px 4px; padding-left: 12px; }
+.replies li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.issues { padding-left: 20px; }
+.issues > li { margin-bottom: 10px; }
+.issues p { margin: 2px 0; }
+.positions { font-size: .9rem; color: var(--muted); }
+.btn-block { width: 100%; }
+
+/* 논문 검색 */
+.paper-search { display: flex; gap: 8px; }
+.paper-search input { margin: 0; }
+.paper-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 8px; }
+.paper-head p { margin: 0; }
+.paper { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 12px; }
+.paper h5 { margin: 4px 0 6px; font-size: 1rem; line-height: 1.5; }
+.paper h5 a { color: var(--text); text-decoration: none; }
+.paper h5 a:hover { color: var(--violet-deep); text-decoration: underline; }
+.paper-pick { float: right; font-size: .82rem; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+.biblio { font-size: .88rem; color: var(--muted); margin: 0 0 6px; word-break: break-word; }
+.abstract summary { cursor: pointer; font-weight: 700; color: var(--violet-deep); }
+.abstract p, .overview { font-size: .9rem; line-height: 1.7; margin: 6px 0; }
+.links { font-size: .88rem; margin: 6px 0 0; }
+.links a { color: var(--pink-deep); font-weight: 600; }
+
+@media (max-width: 1024px) {
+  .board { grid-template-columns: 1fr; }
+  .board-side { order: 0; }
+}
+@media (max-width: 640px) {
+  .cr-tabs { flex-wrap: wrap; overflow: visible; }
+  .paper-search { flex-direction: column; }
+  .paper-pick { float: none; margin-bottom: 4px; }
+  .ai-scope dl div { flex-direction: column; gap: 0; }
+}

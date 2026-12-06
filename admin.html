@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>관리자 모드 · 김기봉 교수 강의 운영 플랫폼</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/stage2.css" />
+  <link rel="stylesheet" href="css/stage3.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a class="brand" href="./"><span class="logo-mark" aria-hidden="true">✿</span><span>강의 운영 관리자</span></a>
+      <div class="admin-header-right" data-admin-user></div>
+    </div>
+  </header>
+  <main id="admin" class="admin-main"><p class="muted center">불러오는 중…</p></main>
+  <!-- config.js 는 공개 콘텐츠 초기값을 '불러오기' 할 때만 사용합니다(비밀 값 없음). -->
+  <script src="config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
